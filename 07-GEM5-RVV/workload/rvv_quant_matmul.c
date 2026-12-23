@@ -82,7 +82,7 @@ void matvec_i8_i32(const int8_t *A,
             // vwmacc: i16m4 accumulates into i32m8
             vl = __riscv_vsetvl_e16m4(vl); /* switch vl to e16 domain */
             // __riscv_vmv_v_x_i16m4(1, vl) creates a vector of 1s to sum vprod into vacc.
-            vacc = __riscv_vwmacc_vv_i32m8(vacc, vprod, __riscv_vmv_v_x_i16m4(1, vl), vl);
+            vacc = __riscv_vwmacc_vv_i32m8_tu(vacc, vprod, __riscv_vmv_v_x_i16m4(1, vl), vl);
         }
 
         // horizontal reduction: i32m8 → scalar 
@@ -124,7 +124,7 @@ void matvec_i16_i32(const int16_t *A,
 
             // Accumulate widened products 
             vl = __riscv_vsetvl_e32m4(vl);
-            vacc = __riscv_vadd_vv_i32m4(vacc, vprod, vl);
+            vacc = __riscv_vadd_vv_i32m4_tu(vacc, vacc, vprod, vl);
         }
 
         /* ---- horizontal reduction ---- */
@@ -165,7 +165,7 @@ void matvec_i16_i64(const int16_t *A,
             
             // Second widening accumulate: i32m2 → i64m4
             vl = __riscv_vsetvl_e32m2(vl);
-            vacc = __riscv_vwadd_wv_i64m4(vacc, vprod, vl);
+            vacc = __riscv_vwadd_wv_i64m4_tu(vacc, vacc, vprod, vl);
         }
 
         /* ---- horizontal reduction ---- */
